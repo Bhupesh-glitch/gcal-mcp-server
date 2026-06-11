@@ -273,6 +273,8 @@ function mcpError(id, code, message) {
   return { jsonrpc: '2.0', id, error: { code, message } };
 }
 
+app.get('/health', (req, res) => res.json({ status: 'ok', server: 'gcal-mcp' }));
+
 app.post('/', async (req, res) => {
   const body = req.body || {};
   const { jsonrpc, id, method, params } = body;
